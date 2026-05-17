@@ -1,0 +1,40 @@
+# Web framework
+fastapi>=0.110,<0.120
+uvicorn[standard]>=0.27,<0.35
+pydantic-settings>=2.1,<3
+python-multipart>=0.0.9,<0.1
+
+# HTTP / parsing
+httpx>=0.27,<0.29
+aiofiles>=23.2,<25
+beautifulsoup4>=4.12,<5
+
+# Search & content
+ddgs>=4,<10
+
+# Google APIs
+google-auth>=2.28,<3
+google-auth-oauthlib>=1.2,<2
+google-api-python-client>=2.115,<3
+
+# Storage / persistence
+chromadb>=0.4.22,<0.6
+motor>=3.3,<4
+pymongo>=4.6,<5
+apscheduler>=3.10,<4
+
+# Files
+pypdf>=4,<6
+
+# Auth
+slowapi>=0.1.9,<0.2
+passlib[bcrypt]>=1.7.4,<2
+bcrypt==4.0.1
+python-jose[cryptography]>=3.3,<4
+email-validator>=2.1,<3
+
+# Email
+resend>=0.7,<3
+
+# Config
+python-dotenv>=1,<2

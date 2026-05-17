@@ -1,0 +1,111 @@
+# Kafka AI Agent — docker compose stack
+#
+# Services:
+#   mongodb  — primary datastore (users, conversations, tokens, etc.)
+#   backend  — FastAPI app on :8000
+#   frontend — Next.js standalone server on :3000
+#
+# Bring up:    docker compose up --build
+# Tail logs:   docker compose logs -f backend
+# Shell:       docker compose exec backend bash
+# Tear down:   docker compose down            # keeps volumes
+#              docker compose down -v         # wipes mongo + chroma + logs
+#
+# Required env: backend/.env (see backend/.env.example)
+# Ollama:      runs externally — point OLLAMA_URL at it. Uncomment the
+#              optional `ollama` service below if you want to run it in compose.
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: kafka-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kafka-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # ChromaDB persistence — must survive container rebuilds.
+      - backend-data:/app/data
+      # Structured agent logs (parsed by /analytics) — keep across restarts.
+      - backend-logs:/app/logs
+    env_file:
+      - ./backend/.env
+    environment:
+      # Always override these for container-network use even if .env has them.
+      MONGODB_URI: mongodb://mongodb:27017
+      # Bind to all interfaces inside the container.
+      HOST: 0.0.0.0
+      PORT: "8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Compile-time: baked into the Next.js rewrites so /api/* in the
+        # browser proxies through the Next server to the backend container.
+        BACKEND_URL: http://backend:8000
+    container_name: kafka-frontend
+    restart: unless-stopped
+    environment:
+      # Runtime override (kept in sync with the build arg for clarity).
+      BACKEND_URL: http://backend:8000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ── Optional: run Ollama in compose ────────────────────────────────────────
+  # By default we expect Ollama to be running on the host (point OLLAMA_URL
+  # in backend/.env at it, e.g. http://host.docker.internal:11434/api/chat).
+  # If you'd rather run it as a container, uncomment this and set
+  # OLLAMA_URL=http://ollama:11434/api/chat in backend/.env.
+  #
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: kafka-ollama
+  #   restart: unless-stopped
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama-data:/root/.ollama
+  #   # GPU: uncomment if you have an NVIDIA runtime configured.
+  #   # deploy:
+  #   #   resources:
+  #   #     reservations:
+  #   #       devices:
+  #   #         - driver: nvidia
+  #   #           capabilities: [gpu]
+
+volumes:
+  mongodb-data:
+  backend-data:
+  backend-logs:
+  # ollama-data:

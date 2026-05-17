@@ -1,0 +1,410 @@
+.wrap {
+  padding: 6px 0;
+  animation: fadeUp 0.22s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── User ── */
+.userWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.userBubble {
+  max-width: 80%;
+  background: var(--user-bg);
+  border: 1px solid var(--border-bright);
+  border-radius: 12px 12px 3px 12px;
+  padding: 11px 15px;
+}
+
+.attachmentBadge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.attachThumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.attachFileIcon { font-size: 20px; flex-shrink: 0; }
+
+.attachName {
+  font-size: 12px;
+  color: var(--text-2);
+  word-break: break-all;
+}
+
+.userText {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* ── Agent ── */
+.agentWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.agentHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.agentMark {
+  color: var(--amber);
+  font-size: 12px;
+}
+
+.agentLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  opacity: 0.8;
+}
+
+.agentBody {
+  width: 100%;
+}
+
+.agentText {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.streaming {
+  border-right: none;
+}
+
+/* ── Actions ── */
+.actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.agentWrap:hover .actions { opacity: 1; }
+
+.actBtn {
+  padding: 3px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.actBtn:hover { border-color: var(--amber); color: var(--amber); }
+.copied { color: var(--green) !important; border-color: var(--green) !important; }
+.feedbackActive { border-color: var(--amber) !important; color: var(--amber) !important; background: var(--amber-glow) !important; }
+
+/* ── Suggestion chips ── */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sugChip {
+  padding: 5px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-bright);
+  border-radius: 20px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+  white-space: nowrap;
+}
+
+.sugChip:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--amber-glow);
+}
+
+/* ── Markdown elements inside bubbles ── */
+.agentText :global(p),
+.userText :global(p) { margin: 5px 0; }
+
+.agentText :global(h1),
+.agentText :global(h2),
+.agentText :global(h3),
+.agentText :global(h4) {
+  font-weight: 700;
+  margin: 14px 0 6px;
+  color: var(--text);
+}
+
+.agentText :global(ul),
+.agentText :global(ol) {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+
+.agentText :global(li) { margin: 3px 0; }
+
+.agentText :global(strong) { color: var(--text); font-weight: 700; }
+.agentText :global(em) { font-style: italic; color: var(--text-2); }
+.agentText :global(del) { text-decoration: line-through; opacity: 0.6; }
+
+.agentText :global(a) {
+  color: var(--amber);
+  text-decoration: none;
+}
+.agentText :global(a:hover) { text-decoration: underline; }
+
+.agentText :global(hr) {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.agentText :global(blockquote) {
+  border-left: 2px solid var(--amber);
+  padding: 4px 12px;
+  margin: 8px 0;
+  color: var(--text-2);
+  font-style: italic;
+}
+
+.agentText :global(code):not(:global(.code-block)) {
+  background: var(--surface-2);
+  border: 1px solid var(--border-bright);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Reset inline code styles inside code fences — must match specificity of rule above (0,2,1) */
+.agentText :global(.code-fence) :global(code) {
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Code fence */
+.agentText :global(.code-fence) {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.agentText :global(.code-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: var(--code-header);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.agentText :global(.code-lang) {
+  font-size: 11px;
+  color: var(--code-lang);
+  letter-spacing: 0.06em;
+}
+
+.agentText :global(.code-copy-btn) {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--code-btn);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.agentText :global(.code-copy-btn:hover) {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.agentText :global(.code-copy-btn.copied) {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.agentText :global(pre) {
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--code-text);
+  margin: 0;
+}
+
+/* Tables */
+.agentText :global(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.agentText :global(th) {
+  background: var(--surface-2);
+  padding: 7px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-bright);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+}
+
+.agentText :global(td) {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.agentText :global(tr:last-child td) { border-bottom: none; }
+.agentText :global(tr:hover td) { background: var(--surface-2); }
+
+/* ── Confirm card ── */
+.confirmCard {
+  margin: 12px 0;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  max-width: 440px;
+}
+
+.confirmHeader {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.confirmAction {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  word-break: break-all;
+  white-space: pre-wrap;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.confirmBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.confirmApprove,
+.confirmDeny {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.confirmApprove {
+  background: var(--amber);
+  color: var(--bg);
+  border-color: var(--amber);
+  font-weight: 600;
+}
+
+.confirmApprove:hover {
+  filter: brightness(1.1);
+}
+
+.confirmDeny {
+  background: transparent;
+  color: var(--text-2);
+}
+
+.confirmDeny:hover {
+  border-color: var(--text-2);
+}
+
+.confirmStatus {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.statusApproved { color: var(--green); }
+.statusDenied { color: var(--text-3); }
+
+/* cursor defined in globals.css */
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+/* ── Mobile responsive ── */
+@media (max-width: 768px) {
+  .userBubble {
+    max-width: 92%;
+    padding: 9px 12px;
+  }
+
+  .agentText {
+    font-size: 13px;
+  }
+}

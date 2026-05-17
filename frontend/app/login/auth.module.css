@@ -1,0 +1,203 @@
+/* Shared styles for login + signup pages */
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 32px;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--amber);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text-2);
+  text-align: center;
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: var(--font-mono);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input:focus {
+  border-color: var(--amber);
+}
+
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--amber);
+  color: #0d0c0b;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+
+.button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--red);
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  color: var(--text-2);
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+
+.link {
+  color: var(--amber);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ── OTP code input (signup verification) ── */
+
+.otpGroup {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.otpInput {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: 22px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--amber);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.otpInput:focus {
+  border-color: var(--amber);
+}
+
+.resendBtn {
+  background: none;
+  border: none;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.resendBtn:hover {
+  text-decoration: underline;
+}
+
+.resendBtn:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.stepInfo {
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Forgot-password / inline label link ── */
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.linkSmall {
+  color: var(--amber);
+  text-decoration: none;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.linkSmall:hover {
+  text-decoration: underline;
+}
+
+.success {
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}

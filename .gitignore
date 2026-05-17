@@ -1,0 +1,88 @@
+# ── Secrets & credentials ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+frontend/.env.local
+secrets/
+token.json
+google_calendar.json
+*credentials*.json
+*client_secret*.json
+service-account*.json
+*.pem
+*.key
+*.crt
+
+# ── Runtime data (live state, never commit) ──────────────────────────────────
+data/
+backend/data/
+memory.json
+memory_db/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+backend/logs/
+*.log
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Node / Next.js ────────────────────────────────────────────────────────────
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.npm
+.yarn/
+.pnp.*
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Ollama local data ─────────────────────────────────────────────────────────
+ollama-data/
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+.docker/
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Claude Code / AI assistant artifacts ──────────────────────────────────────
+# Per-project Claude config, memory, and session notes. None of this belongs
+# in the repo — it's local working state and may contain prompts referencing
+# private context.
+.claude/
+.claude/**
+CLAUDE.md
+MEMORY.md
+PROGRESS.md
+ONBOARDING.md
+
+# ── Smoke / test artifacts ────────────────────────────────────────────────────
+.smoke-test-*

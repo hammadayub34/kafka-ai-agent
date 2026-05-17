@@ -1,0 +1,223 @@
+.container {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.inner {
+  width: 100%;
+  max-width: 720px;
+}
+
+.back {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 24px;
+  transition: color 0.15s;
+}
+
+.back:hover {
+  color: var(--amber);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.success {
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: rgba(106, 170, 122, 0.08);
+  border: 1px solid rgba(106, 170, 122, 0.2);
+  border-radius: 8px;
+}
+
+/* ── Plan grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.active {
+  border-color: var(--amber-dim);
+}
+
+.proBorder {
+  border-color: var(--amber-dim);
+}
+
+.proBorder:not(.active) {
+  border-color: var(--border-bright);
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  background: var(--amber);
+  color: #0d0c0b;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* ── Card header ── */
+.cardHeader {
+  margin-bottom: 20px;
+}
+
+.planName {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.amount {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.priceNote {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--amber);
+  margin-top: 4px;
+}
+
+/* ── Features ── */
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.check {
+  color: var(--green);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.checkPro {
+  color: var(--amber);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ── Buttons ── */
+.planBtn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+  border: 1px solid transparent;
+}
+
+.planBtn:disabled {
+  cursor: default;
+}
+
+.currentBtn {
+  background: var(--surface-2);
+  color: var(--text-3);
+  border-color: var(--border);
+}
+
+.secondaryBtn {
+  background: transparent;
+  color: var(--text-2);
+  border-color: var(--border-bright);
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  border-color: var(--text-3);
+  color: var(--text);
+}
+
+.proBtn {
+  background: var(--amber);
+  color: #0d0c0b;
+  border-color: var(--amber);
+}
+
+.proBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}

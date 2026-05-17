@@ -1,0 +1,24 @@
+# Anything in here will NOT be copied into the image — keep the build
+# context small and avoid leaking local state / secrets.
+.env
+.env.*
+.env.example
+secrets/
+data/
+logs/
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.git/
+.gitignore
+*.md
+Dockerfile
+.dockerignore
